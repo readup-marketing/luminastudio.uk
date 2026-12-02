@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/funnel.css">
 <script>document.documentElement.className='js'</script>
-<!-- Live path: /book-questions/ (this file). Form action is a placeholder until the Brevo embed is added.
-     Video is a placeholder until the MP4 and captions are ready. No analytics or advertising pixel (the privacy notice says there are no tracking cookies). -->
+<!-- Live path: /book-questions/ (this file). The form posts to the Brevo form.
+     The video is a coming-soon stand-in until the MP4 and captions are ready. No analytics or advertising pixel (the privacy notice says there are no tracking cookies). -->
 </head>
 <body>
 
@@ -86,8 +86,8 @@
   </div>
 
   <div class="form-col" id="get">
-    <!-- Two-step opt-in. action = placeholder: replace with the Brevo embedded-form action URL (see brevo-setup.md). -->
-    <form class="card" id="optin" method="POST" action="BREVO_FORM_ACTION_URL" novalidate>
+    <!-- Two-step opt-in. Field names match the Brevo form. Posts with method POST. -->
+    <form class="card" id="optin" method="POST" action="https://04a36ecb.sibforms.com/serve/MUIFAMubpD9YYQQDaoPynp-UOWBqWS5XH1kIMt-8vflwmgecf7G4c30Z8OZxuhwIAMH4TPKiwhYRFw1hDN6APckUelFuavgDtv5stLfpPwCi4HTrmfMwyuZOrH6EfNdNfjSkzL3vXryANl05xe6MXziGi5IssrZgwV4Zu1cdqwFdjEQ0pl4M8hmz-WfFsXhPJevEAoSK1NCDRi2hag==" novalidate>
       <div class="ribbon">Get your free guide by email<small>It arrives as soon as you confirm your address</small></div>
       <div class="steps" aria-hidden="true">
         <div class="step-tab on" id="tab1"><span class="num">1</span><span>Year group</span></div>
@@ -109,7 +109,7 @@
           <h2>Where shall I send it?</h2>
           <p class="hint">I will email you a link to confirm, then the guide arrives straight away.</p>
           <div class="field"><label for="FIRSTNAME">First name</label>
-            <input type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="given-name" required></div>
+            <input type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="given-name" maxlength="200" required></div>
           <div class="field"><label for="EMAIL">Email address</label>
             <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" required></div>
           <input type="hidden" id="YEAR_GROUP" name="YEAR_GROUP" value="">
@@ -118,7 +118,7 @@
           <input type="hidden" name="locale" value="en">
           <label class="consent">
             <input type="checkbox" id="OPT_IN" name="OPT_IN" value="1" required>
-            <span>Yes, please email me the guide, then a short series of reading tips and an invitation to a free taster, from Conor at Lumina Studios. I can unsubscribe at any time. See the <a href="https://luminastudio.uk/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
+            <span>Yes, please email me the guide, then a short series of reading tips and an invitation to a free taster, from Conor at Lumina Studios. I can unsubscribe at any time. See the <a href="https://luminastudio.uk/privacy.html" target="_blank" rel="noopener">privacy notice</a> (https://luminastudio.uk/privacy.html).</span>
           </label>
           <button class="btn" type="submit">Yes, send me the free guide</button>
           <button type="button" class="back-link" id="back">Back</button>
