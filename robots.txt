@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /thankyou.html
+Disallow: /book-questions/check-inbox/
+Disallow: /book-questions/thank-you/
 
 Sitemap: https://luminastudio.uk/sitemap.xml
