@@ -97,14 +97,6 @@ a{color:var(--teal-d)}
 .no-js .step[hidden]{display:block}
 .no-js .years,.no-js .back-link,.no-js .steps{display:none}
 
-/* 7. Credibility row (credentials, not testimonials) */
-.creds{padding:20px 40px 64px;max-width:1160px;margin:0 auto}
-.creds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cred{background:#fff;border:1px solid rgba(27,42,74,.08);border-radius:8px;padding:24px 22px}
-.cred small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);margin-bottom:8px}
-.cred h3{font-size:1.35rem;font-weight:600;margin-bottom:6px}
-.cred p{font-size:.9rem;color:#4a5a70;font-weight:300}
-
 /* 8. Attention + letter */
 .letter{padding:24px 24px 80px;max-width:760px;margin:0 auto}
 .attention{display:inline-block;background:#E6F6F9;padding:6px 12px;margin-bottom:18px;font-size:1.05rem}
@@ -216,9 +208,9 @@ footer a{color:rgba(255,255,255,.8)}
 .mail-card p{color:#44546a}
 
 @media(max-width:900px){
-  .wrap,.hero-head,.hero-split,.creds,.inside-sec .wrap-narrow,.founder{padding-left:22px;padding-right:22px}
+  .wrap,.hero-head,.hero-split,.inside-sec .wrap-narrow,.founder{padding-left:22px;padding-right:22px}
   .hero-head{padding-top:32px}
-  .hero-split,.creds-grid,.steps3,.founder,.dl,.bridge ul{grid-template-columns:1fr}
+  .hero-split,.steps3,.founder,.dl,.bridge ul{grid-template-columns:1fr}
   .form-col{position:static}
   .prod-banner{grid-template-columns:auto 1fr;grid-template-rows:auto auto}
   .prod-banner .go{grid-column:2}
