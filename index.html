@@ -203,6 +203,33 @@ nav{
   margin-bottom:16px;max-width:560px;
 }
 .problem p strong{color:var(--white);font-weight:400}
+
+/* ── HABITS FOR LIFE ── */
+.habits{
+  border-top:1px solid rgba(42,171,184,.15);
+  padding:100px 60px;
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;
+}
+.habits-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.habits h2{
+  font-size:clamp(2.2rem,4vw,3.2rem);
+  font-weight:400;line-height:1.1;
+  color:var(--white);margin-bottom:28px;
+}
+.habits h2 em{font-style:italic;color:var(--teal)}
+.habits p{
+  font-size:1rem;line-height:1.8;
+  color:rgba(255,255,255,.5);font-weight:300;
+  margin-bottom:16px;
+}
+.habits figure{margin:0}
+.habits img{
+  display:block;width:100%;height:auto;
+  border-radius:2px;
+  border:1px solid rgba(42,171,184,.2);
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
  
 /* ── TASTER JOURNEY ── */
 .journey{
@@ -454,6 +481,7 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   .facts{grid-template-columns:1fr 1fr}
   .fact{border-bottom:1px solid rgba(42,171,184,.1)}
   .problem{padding:80px 24px}
+  .habits{padding:80px 24px;grid-template-columns:1fr;gap:32px}
   .journey{padding:80px 24px}
   .journey-steps{grid-template-columns:1fr;gap:32px}
   .journey-steps::before{display:none}
@@ -509,20 +537,17 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
       <span class="hero-eyebrow-text">Online · Years 2–6 · One-to-one English</span>
       <div class="hero-eyebrow-line"></div>
     </div>
-    <h1>Your child has<br>struggled with English.<br>Where do you <em>help at home?</em></h1>
+    <h1>For parents who can tick a maths book, but not a page of <em>writing</em></h1>
     <p class="hero-sub-seo">Specialist one-to-one English tuition · Primary English · Years 2–6 · UK-wide</p>
     <p class="hero-statement">
-      It is hard to know where to help. Maths is often easier to support at home. English is harder, and the expectations are harder to see.
-      <strong>Lumina Studios</strong> is specialist one-to-one English tuition for children in Years 2 to 6.
-      Every 45-minute session includes reading and writing. The aim is stronger reading and writing, and clearer expectations, so you know where to help.
-      Every child is assessed in the free taster and placed on the right level, so a child who is excelling is not held back by their year group.
+      If English is the subject you find harder to help with and mark, you are not alone. Lumina is specialist one-to-one tuition for Years 2 to 6. The aim is stronger reading and writing, and a routine of lessons and homework that helps your child become a more independent learner. It starts with a free 45-minute taster.
     </p>
     <p class="hero-urgency">
       A free taster pack is posted first, then a free 45-minute taster. The earliest tasters are about two weeks out, so the pack can arrive before the session. You decide before you pay.
     </p>
     <div class="taster-cta">
       <a class="taster-btn" href="https://calendly.com/luminastudiouk/lumina-free-taster" target="_blank" rel="noopener">Book your free taster</a>
-      <span class="taster-note">Free · No payment details needed · Earliest about two weeks out</span>
+      <span class="taster-note">Free · No payment details needed · See how a simple routine starts</span>
     </div>
     <ul class="trust-line" aria-label="Why parents can trust Lumina">
       <li>Qualified teacher</li>
@@ -556,15 +581,30 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 </div>
  
 <!-- PROBLEM — name the pain -->
-<section class="problem" aria-label="The problem with primary English">
+<section class="problem" aria-label="Why English, not maths">
   <div class="problem-eyebrow">
     <div style="width:24px;height:1px;background:var(--teal);"></div>
-    <span style="font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);">Where to help</span>
+    <span style="font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);">Why English</span>
   </div>
-  <h2 class="fade-up">English has been hard.<br>It is hard to see<br><em>where to help.</em></h2>
-  <p class="fade-up">Your child has struggled with English. You want to help at home. It is hard to know which part to work on, or what is expected at their level.</p>
-  <p class="fade-up">Maths is often easier. A sum is right, or it needs another go. English is harder to support, and harder to judge. Reading and writing do not show the next step as clearly.</p>
-  <p class="fade-up" style="font-size:.88rem;color:rgba(255,255,255,.35);font-style:italic;margin-top:8px;">Lumina is specialist English tuition for Years 2 to 6, not general tutoring. Reading and writing are in every session. The aim is stronger reading and writing, and clearer expectations.</p>
+  <h2 class="fade-up">Why English,<br>not <em>maths?</em></h2>
+  <p class="fade-up">Maths is often easier to help with at home. A sum is right, or it needs another go. English is harder to support, and harder to mark. A paragraph of writing, or a question about a book, does not show the next step as clearly, and it is not always obvious what to work on.</p>
+  <p class="fade-up">That is why Lumina is specialist English tuition for Years 2 to 6, not general tutoring. Reading and writing are in every session. You get a clearer sense of what is expected, so you know where to help.</p>
+</section>
+
+<!-- HABITS FOR LIFE -->
+<section class="habits" aria-label="Habits for life">
+  <div>
+    <div class="habits-eyebrow">
+      <div style="width:24px;height:1px;background:var(--teal);"></div>
+      <span style="font-size:.68rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);">The longer aim</span>
+    </div>
+    <h2 class="fade-up">Habits for life,<br>not only for <em>this term.</em></h2>
+    <p class="fade-up">The aim is not only stronger reading and writing this year. It is to help your child build a habit of learning that they can take with them.</p>
+    <p class="fade-up">That starts with a simple routine at home: showing up for a lesson, working with a teacher, and completing the homework afterwards. Those small, regular steps set them up to learn more independently as they get older.</p>
+  </div>
+  <figure class="fade-up">
+    <img src="cover-preview-1080.webp" alt="The Lumina taster pack" width="1080" height="1080">
+  </figure>
 </section>
  
 <!-- OFFER -->
@@ -583,12 +623,12 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
     <div class="journey-step fade-up d1">
       <div class="journey-step-n">2</div>
       <h3>Pack</h3>
-      <p>A taster pack is posted to your home.</p>
+      <p>A taster pack is posted to your home, so your child has something ready to work in.</p>
     </div>
     <div class="journey-step fade-up d2">
       <div class="journey-step-n">3</div>
       <h3>Session</h3>
-      <p>The taster is a free 45-minute session. For English support, I assess your child's reading and writing and place them on the right level. Reading and writing are both included.</p>
+      <p>The taster is a free 45-minute session. For English support, I assess your child's reading and writing and place them on the right level. Reading and writing are both included. It is also a first go at the routine: a live lesson, with work in front of them.</p>
     </div>
     <div class="journey-step fade-up d3">
       <div class="journey-step-n">4</div>
@@ -598,12 +638,12 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
     <div class="journey-step fade-up d4">
       <div class="journey-step-n">5</div>
       <h3>Sessions</h3>
-      <p>One or two sessions a week. £40 a session, or £400 for 12. The module saves £80.</p>
+      <p>One or two sessions a week, with homework in between. £40 a session, or £400 for 12. The module saves £80.</p>
     </div>
   </div>
   <div class="cta-band fade-up">
     <a class="taster-btn" href="https://calendly.com/luminastudiouk/lumina-free-taster" target="_blank" rel="noopener">Book your free taster</a>
-    <p class="taster-note">Choose a time and tell us your child's year group. The earliest tasters are about two weeks out, because the pack is posted first.</p>
+    <p class="taster-note">Choose a time and tell us your child's year group. The earliest tasters are about two weeks out, because the pack is posted first. You will see how a session works, and how the routine at home begins.</p>
     <p class="pay-note">Most families start with a free taster, then pay securely by card via Stripe.</p>
     <div class="pay-actions" aria-label="Pay for English tuition">
       <a class="price-btn-secondary" href="https://buy.stripe.com/14AfZhh0LdjTc6Cep048000" target="_blank" rel="noopener">Pay now · £40 session</a>
@@ -630,7 +670,7 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
     </div>
     <div class="vs-card fade-up d2">
       <h3>You know where to help</h3>
-      <p>Your child has struggled with English. It is hard to know where to help at home. A specialist teaches the reading and writing, and shows you what is expected.</p>
+      <p>Your child has struggled with English. It is hard to know where to help at home. A specialist teaches the reading and writing, and shows you what is expected. That makes it easier to support the homework, not only to watch the lesson.</p>
     </div>
     <div class="vs-card fade-up d3">
       <h3>Specialist English</h3>
@@ -638,7 +678,7 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
     </div>
     <div class="vs-card fade-up d4">
       <h3>A pack you can use at home</h3>
-      <p>A free taster pack is posted before the taster. If you take the 12-session module, an English learning pack and a homework book are posted after you pay.</p>
+      <p>A free taster pack is posted before the taster, so there is something to hold and write in. If you take the 12-session module, an English learning pack and a homework book are posted after you pay. The pack and the homework are part of the routine: a lesson, then work to finish at home.</p>
     </div>
     <div class="vs-card fade-up d4">
       <h3>A specialist teacher, live</h3>
@@ -657,7 +697,7 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
     </div>
     <h2 class="fade-up">For children who<br>have <em>struggled</em><br>with English.</h2>
     <p class="fade-up">I'm Conor. I've spent over fifteen years in primary classrooms — fourteen of them as a computing and curriculum lead, working across every year group from Reception to Year 6. I've trialled every approach with real children in real schools, and I still teach in a primary school today.</p>
-    <p class="fade-up">I built Lumina for children who have struggled with English, and for parents who want to help but cannot see where to start. It is also for children who are excelling in class and should not be held back by their year group. For English support sessions, I assess each child in the free taster and place them on the right level, from level 1 (Year 2 standard) to level 5 (Year 6 standard). Every session includes reading and writing. You also get a clear sense of what is expected, so you know where to help at home.</p>
+    <p class="fade-up">I built Lumina because English is the subject parents find hardest to help with and mark, and because I want children to leave with a habit of learning, not only a set of marked pages. It is for children who have struggled with English, for parents who want to help but cannot see where to start, and for children who are excelling in class and should not be held back by their year group. For English support sessions, I assess each child in the free taster and place them on the right level, from level 1 (Year 2 standard) to level 5 (Year 6 standard). Every session includes reading and writing. You get a clear sense of what is expected, and your child gets a simple routine — a lesson, then the homework — that they can grow into as they get older.</p>
     <p class="fade-up">Every workbook, every session plan, every assessment — I wrote them. This isn't a franchise. It's my professional life's work, delivered directly to your child.</p>
   </div>
 </section>
@@ -673,7 +713,7 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
       <h2>See the work.<br>Then <em>decide.</em></h2>
       <p>A free taster pack is posted first, then a free 45-minute taster. The earliest tasters are about two weeks out.</p>
       <p>Then you decide if it is right. In the taster I assess your child and place them on the right level, and a short note and a level recommendation come with that decision. The taster is free either way.</p>
-      <p>If you continue, sessions are one or two a week. £40 a session, or £400 for 12. The module saves £80. It lasts about 12 weeks at one session a week, or about 6 weeks at two.</p>
+      <p>If you continue, sessions are one or two a week. £40 a session, or £400 for 12. The module saves £80. It lasts about 12 weeks at one session a week, or about 6 weeks at two. Sessions are regular, with homework in between, so the routine has time to settle.</p>
       <div class="taster-pill">
         <span class="taster-pill-label">Taster session</span>
         <span class="taster-pill-value">Free</span>
@@ -775,7 +815,11 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   </div>
   <div class="faq-item">
     <div class="faq-q">How is this different from a private tutor?</div>
-    <div class="faq-a">Most tutoring is general homework help. Lumina is specialist English for a child who has struggled with it. Reading and writing are in every session. The aim is stronger reading and writing, and clearer expectations, so you know where to help. A taster pack is posted first. The module adds a learning pack and homework book. A qualified, experienced teacher, not a university student. For English support sessions, five levels, placed by ability rather than by year group, so a child who is excelling can be moved up a level. 11+ English and verbal reasoning is a separate pathway. One or two sessions a week.</div>
+    <div class="faq-a">Most tutoring is general homework help. Lumina is specialist English for a child who has struggled with it. Reading and writing are in every session. The aim is stronger reading and writing, and clearer expectations, so you know where to help. A taster pack is posted first. The module adds a learning pack and homework book. A qualified, experienced teacher, not a university student. The longer aim is a habit of learning: turning up for a lesson, completing the homework, and becoming more independent with that routine over time. For English support sessions, five levels, placed by ability rather than by year group, so a child who is excelling can be moved up a level. 11+ English and verbal reasoning is a separate pathway. One or two sessions a week.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why only English?</div>
+    <div class="faq-a">Because it is the subject parents find hardest to help with and mark. Maths is often easier to check at home. English is not, and that is where a specialist is most useful. The aim is stronger reading and writing, and a routine that lasts.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">Is online tuition as effective as face-to-face?</div>
