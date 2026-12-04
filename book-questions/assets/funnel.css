@@ -222,3 +222,35 @@ footer a{color:rgba(255,255,255,.8)}
   .bar-links a:not(.bar-cta){display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Thank-you v2 — stacked taster offer (bridge page) */
+.ty-note{max-width:800px;margin:0 auto 48px}
+.ty-note .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);margin-bottom:12px}
+.ty-note .eyebrow::before{content:'';width:22px;height:1px;background:var(--teal)}
+.ty-note p{font-size:1.05rem;color:#33445c;font-weight:300;margin-bottom:14px}
+.ty-note .sign{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-style:italic;color:var(--navy);font-weight:400;margin:4px 0 0}
+
+.ty .bridge{padding:42px 42px 40px}
+.ty .bridge h2{font-weight:500}
+.ty .bridge > p{font-size:1.02rem;font-weight:300;color:#33445c;margin-bottom:6px}
+.bridge ul.stack-list{list-style:none;display:flex;flex-direction:column;gap:0;grid-template-columns:none;margin:16px 0 26px;padding:0;border-top:1px solid rgba(27,42,74,.08)}
+.bridge ul.stack-list li{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:16px 0;padding-left:0;border-bottom:1px solid rgba(27,42,74,.08);font-size:1rem;color:#33445c;position:relative}
+.bridge ul.stack-list li::before{content:'';position:static;left:auto;top:auto;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M2.2 6.2L5 9l5-6'/%3E%3C/svg%3E") center/12px 12px no-repeat}
+.bridge ul.stack-list strong{display:block;font-family:'DM Sans',sans-serif;font-size:1.02rem;font-weight:500;color:var(--navy);line-height:1.35;margin-bottom:3px}
+.bridge ul.stack-list span{display:block;font-size:.92rem;color:#44546a;font-weight:300;line-height:1.5}
+.when{background:var(--light);border-radius:6px;padding:18px 22px;margin:0 0 26px}
+.when p{margin:0;color:#33445c;font-size:.95rem;font-weight:300;line-height:1.6}
+.when strong{color:var(--navy);font-weight:500}
+.bridge .cta-wrap{text-align:center}
+.bridge .cta-wrap .btn{display:inline-block;width:auto;min-width:280px;padding:18px 36px}
+.ty-faq{max-width:800px;margin:52px auto 0}
+.ty-faq h2{text-align:center;font-size:clamp(1.8rem,3.6vw,2.2rem);font-weight:500;margin-bottom:6px}
+.ty-faq h2 em{font-style:italic;color:var(--teal-d)}
+.ty-faq .faq{max-width:none;margin:18px 0 0}
+.skip{max-width:800px;margin:28px auto 0}
+
+@media(max-width:900px){
+  .ty .bridge{padding:28px 22px}
+  .bridge .cta-wrap .btn{display:block;width:100%;min-width:0}
+  .when{padding:16px 16px}
+}
