@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 10-minute writing check for Years 2 to 6 | Lumina</title>
+<meta name="description" content="A free 10-minute writing check for parents of children in Years 2 to 6. Your child describes one picture, you answer eight quick questions, and you get a result with a five-minute activity to try this week.">
+<link rel="canonical" href="https://luminastudio.uk/writing-check/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://luminastudio.uk/writing-check/">
+<meta property="og:title" content="They can tell you the whole story out loud. So why does it come out short and flat on the page?">
+<meta property="og:description" content="A free 10-minute writing check for parents of children in Years 2 to 6.">
+<meta property="og:image" content="https://luminastudio.uk/writing-check/assets/scene-secret-garden-door.jpg">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- Shared funnel styles (same file the live /book-questions/ page uses). Quiz styles are in writing-check.css. -->
+<link rel="stylesheet" href="../book-questions/assets/funnel.css">
+<link rel="stylesheet" href="assets/writing-check.css">
+<script>document.documentElement.className='js'</script>
+<!-- DRAFT. Not published. Live path once approved: /writing-check/ (this file).
+     The check and the result need no email. Nothing the parent types about their child's writing leaves the browser.
+     Only if the parent chooses "Yes, tell me more" and then fills in the OPTIONAL "Leave your details" form are
+     first name, email, consent and the hidden result fields sent, and only to the Brevo form set in
+     assets/writing-check.js (WC_CONFIG.formAction). That value is a TODO until Alan creates the Brevo form.
+     No analytics or advertising pixel in this draft. -->
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="https://luminastudio.uk">Lumina<span>.</span></a>
+    <nav class="bar-links" aria-label="Page">
+      <a href="#how">How it works</a>
+      <a class="bar-cta" href="#wc-app">Start the writing check</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero-head wc-hero" id="wc-hero">
+  <p class="prehead">Attention: parents of children in Years 2 to 6 —</p>
+  <h1>They can tell you the whole story out loud. So why does it come out <em>short and flat</em> on the page?</h1>
+  <p class="sub">A free 10-minute writing check. Your child describes one picture, you answer eight quick questions, and you see what to try next.</p>
+</section>
+
+<section class="wc-wrap" id="wc-app" aria-label="The 10-minute writing check">
+  <div class="wc-card" id="wc-card">
+    <div class="ribbon">The 10-minute writing check<small>Free. For Years 2 to 6. No email needed.</small></div>
+
+    <div class="wc-body">
+
+      <!-- ========== SCREEN 0: INTRO ========== -->
+      <section class="wc-screen" data-screen="intro" id="wc-intro">
+        <figure class="wc-scene">
+          <img src="assets/scene-secret-garden-door.jpg" width="1152" height="864"
+               alt="An illustrated garden at night. A weathered wooden door in an ivy-covered brick wall is slightly open, with warm golden light glowing through the gap. Pink roses, purple foxgloves, ferns, two hanging lanterns, a blue butterfly, a snail on a leaf, a stone birdbath and an old watering can surround the mossy steps.">
+          <figcaption>One picture for every year group.</figcaption>
+        </figure>
+
+        <div class="wc-task">
+          <p class="wc-label">Read this aloud to your child</p>
+          <p class="wc-quote">“Look carefully at this picture. Imagine you are standing right there. Write a description of the scene for someone who cannot see it. What can you see? What might you hear, smell or feel? You have 10 minutes. There are no right or wrong answers, and spelling does not matter today.”</p>
+        </div>
+
+        <p class="wc-prep"><strong>You need</strong> about 15 minutes, paper and a pencil. Please don’t correct spelling or handwriting during the check. If writing by hand is a struggle, your child can say their description and you can write it down word for word.</p>
+
+        <div class="wc-starters">
+          <p class="wc-label">Optional sentence starters, by year</p>
+          <dl>
+            <div><dt>Year 2</dt><dd>I can see… · I can hear… · It smells like… · It feels… · If I went through the door, I would…</dd></div>
+            <div><dt>Year 3</dt><dd>As I looked closer, … · I could hear… · The air smelled of… · Suddenly, … · I wondered…</dd></div>
+            <div><dt>Year 4</dt><dd>Beyond the door, … · Somewhere nearby, … · Without a sound, … · It was as if…</dd></div>
+            <div><dt>Year 5</dt><dd>Starters are optional. Challenge: begin with a sound or a smell, not something you can see.</dd></div>
+            <div><dt>Year 6</dt><dd>No starters needed. Challenge: show how the scene feels, without naming the feeling.</dd></div>
+          </dl>
+        </div>
+
+        <div class="wc-timer" id="wc-timer">
+          <div class="wc-timer-face" role="timer" aria-label="Writing timer"><span id="wc-time">10:00</span></div>
+          <div class="wc-timer-btns">
+            <button type="button" class="wc-btn-sec" id="wc-timer-start">Start a 10-minute timer</button>
+            <button type="button" class="wc-link" id="wc-timer-reset" hidden>Reset</button>
+          </div>
+          <p class="wc-timer-note" id="wc-timer-note" aria-live="polite">Optional. Your phone’s own timer works just as well.</p>
+        </div>
+
+        <button type="button" class="btn" id="wc-finished">My child has finished writing</button>
+        <p class="wc-hint-centre">Next, you read what they wrote and answer eight quick questions. It takes about three minutes.</p>
+        <p class="wc-paper">Prefer paper? <a href="assets/lumina-10-minute-writing-check.pdf" download>Download the printable version (PDF)</a></p>
+        <noscript><p class="wc-noscript">The online check needs JavaScript. You can still do the check on paper: <a href="assets/lumina-10-minute-writing-check.pdf">download the printable PDF</a>.</p></noscript>
+      </section>
+
+      <!-- ========== SCREEN 1: YEAR ========== -->
+      <section class="wc-screen" data-screen="year" id="wc-year" hidden>
+        <h2 tabindex="-1">Which year is your child in?</h2>
+        <p class="wc-hint">This sets what to look for in their writing, because we expect different things from a Year 2 and a Year 6.</p>
+        <div class="wc-years" role="group" aria-label="Year group">
+          <button type="button" class="wc-year" data-year="2">Year 2</button>
+          <button type="button" class="wc-year" data-year="3">Year 3</button>
+          <button type="button" class="wc-year" data-year="4">Year 4</button>
+          <button type="button" class="wc-year" data-year="5">Year 5</button>
+          <button type="button" class="wc-year" data-year="6">Year 6</button>
+        </div>
+        <button type="button" class="back-link" data-back="intro">Back</button>
+      </section>
+
+      <!-- ========== SCREEN 2: QUESTION (one at a time; filled by JS) ========== -->
+      <section class="wc-screen" data-screen="question" id="wc-question" hidden>
+        <div class="wc-progress-wrap">
+          <p class="wc-progress-label" id="wc-progress-label" aria-live="polite">Question 1 of 8</p>
+          <div class="wc-progress" id="wc-progress" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1" aria-labelledby="wc-progress-label"><span id="wc-progress-bar"></span></div>
+        </div>
+        <p class="wc-label" id="wc-q-prompt">Read your child’s writing once, all the way through. Then:</p>
+        <h2 id="wc-q-title" tabindex="-1"></h2>
+        <p class="wc-q-text" id="wc-q-text"></p>
+        <p class="wc-look" id="wc-q-look"></p>
+        <div class="wc-answers" role="group" aria-label="Your answer" id="wc-answers">
+          <button type="button" class="wc-answer" data-score="2">Yes</button>
+          <button type="button" class="wc-answer" data-score="1">A bit</button>
+          <button type="button" class="wc-answer" data-score="0">Not yet</button>
+        </div>
+        <p class="wc-hint-centre" id="wc-q-hint">Not sure? Choose the answer that feels closest. It is a snapshot, not a mark.</p>
+        <button type="button" class="back-link" id="wc-q-back">Back</button>
+      </section>
+
+      <!-- ========== SCREEN 3: RESULT (filled by JS) ========== -->
+      <section class="wc-screen" data-screen="result" id="wc-result" hidden>
+        <p class="wc-label" id="wc-result-hello">Thank you for doing the check. Here is your result.</p>
+        <h2 class="wc-band" id="wc-band" tabindex="-1"></h2>
+        <p class="wc-score" id="wc-score"></p>
+        <div class="wc-band-text" id="wc-band-text"></div>
+
+        <div id="wc-focus"></div>
+
+        <p class="wc-example-note">The example sentences are mine, written for this picture. They are not a child’s work. This check is a friendly guide for parents, based on skills children build in writing through primary school. It is not an official national curriculum standard or a school assessment.</p>
+
+        <p class="wc-paper wc-result-pdf">Keep a copy: <a href="assets/lumina-10-minute-writing-check.pdf" download>Download the printable version (PDF)</a></p>
+
+        <!-- Tuition question -->
+        <div class="wc-interest" id="wc-interest">
+          <p class="wc-label">From Conor</p>
+          <h2 id="wc-interest-q" tabindex="-1">Interested in tuition for your child?</h2>
+          <p class="wc-interest-intro">A checklist can only spot so much. It looks at one piece of writing on one day. If you would like a closer look, I would be glad to help.</p>
+          <div class="wc-choice" id="wc-choice" role="group" aria-labelledby="wc-interest-q">
+            <button type="button" class="btn" id="wc-interest-yes" aria-expanded="false" aria-controls="wc-yes-panel">Yes, tell me more</button>
+            <button type="button" class="wc-btn-sec wc-btn-wide" id="wc-interest-no" aria-expanded="false" aria-controls="wc-no-panel">Not right now</button>
+          </div>
+
+          <!-- Yes panel -->
+          <div class="bridge wc-bridge" id="wc-yes-panel" hidden>
+            <p class="eyebrow">A friendly free reading assessment, if you would like one</p>
+            <h2 tabindex="-1">A free 45-minute reading assessment with me.</h2>
+            <p>It is a friendly reading assessment, covering reading and writing: a chance for your child to enjoy some English with me and for us to see where they are. Here is what it includes:</p>
+            <ul class="stack-list">
+              <li><div><strong>45 minutes, live, one-to-one and online, with me</strong><span>You and your child see how a session works.</span></div></li>
+              <li><div><strong>A reading and writing check</strong><span>So I can see where your child is.</span></div></li>
+              <li><div><strong>A workbook pack, posted home before the session</strong><span>So there is something to hold and write in.</span></div></li>
+              <li><div><strong>A short note afterwards, with a recommended next step</strong><span>So you can see what good English looks like at their level.</span></div></li>
+              <li><div><strong>No card details and no obligation</strong><span>There is no payment to book. You decide afterwards.</span></div></li>
+            </ul>
+            <div class="when"><p>A parent or carer stays within earshot and is welcome to sit in. Sessions are not recorded, and I only ever contact parents, never children. <strong>Free reading assessments run from January 2027, starting on Tuesday 5 January.</strong> Bookings need at least two weeks’ notice so the workbook pack can be posted first.</p></div>
+            <div class="cta-wrap"><a class="btn" href="https://calendly.com/luminastudiouk/lumina-free-taster">Book a free reading assessment</a></div>
+
+            <!-- Optional contact form -->
+            <div class="wc-optional" id="wc-optional">
+              <button type="button" class="wc-link wc-optional-toggle" id="wc-optional-toggle" aria-expanded="false" aria-controls="wc-form-wrap">Rather we got in touch? Leave your details</button>
+              <div id="wc-form-wrap" hidden>
+                <p class="wc-hint">Optional. If you would rather I contacted you about tuition than book yourself, leave your first name and email and I will reply personally.</p>
+                <!-- Posts to the Brevo form set in writing-check.js (WC_CONFIG.formAction), by fetch. Field names follow the live /book-questions/ form. -->
+                <form id="wc-form" method="POST" action="" novalidate>
+                  <div class="field"><label for="FIRSTNAME">First name</label>
+                    <input type="text" id="FIRSTNAME" name="FIRSTNAME" autocomplete="given-name" maxlength="200" required></div>
+                  <div class="field"><label for="EMAIL">Email address</label>
+                    <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" required></div>
+
+                  <!-- Hidden fields: filled by JS from the result. Only sent with this optional form. -->
+                  <input type="hidden" id="YEAR_GROUP" name="YEAR_GROUP" value="">
+                  <input type="hidden" id="WC_SCORE" name="WC_SCORE" value="">
+                  <input type="hidden" id="WC_BAND" name="WC_BAND" value="">
+                  <input type="hidden" id="WC_FOCUS1" name="WC_FOCUS1" value="">
+                  <input type="hidden" id="WC_FOCUS2" name="WC_FOCUS2" value="">
+                  <input type="hidden" id="SOURCE" name="SOURCE" value="writing-check">
+                  <input type="hidden" id="TUITION_INTEREST" name="TUITION_INTEREST" value="yes">
+                  <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                  <input type="hidden" name="locale" value="en">
+
+                  <label class="consent">
+                    <input type="checkbox" id="OPT_IN" name="OPT_IN" value="1" required>
+                    <span id="wc-consent-text">Yes, please. I would like Conor at Lumina Studios to contact me by email about English tuition for my child and the free reading assessment. I can unsubscribe at any time. See the <a href="https://luminastudio.uk/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</span>
+                  </label>
+                  <p class="wc-error" id="wc-error" role="alert" hidden></p>
+                  <button class="btn" type="submit" id="wc-submit">Yes, please get in touch</button>
+                </form>
+                <p class="fine">Parents only: I never email or message children. I use your first name, email, your child’s year group and the writing check result only to reply to you about tuition. Details are in the <a href="https://luminastudio.uk/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>
+              </div>
+
+              <div class="wc-thanks" id="wc-form-thanks" role="status" hidden>
+                <strong id="wc-form-thanks-title" tabindex="-1">Thank you. Your details are on their way.</strong>
+                <span id="wc-form-thanks-doi">Please check your inbox: I have sent you an email with a button to confirm your address. Once you click it, I will be in touch. If it is not there in a few minutes, please look in your junk folder.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Not right now panel -->
+          <div class="wc-thanks wc-no-panel" id="wc-no-panel" role="status" hidden>
+            <strong tabindex="-1">Thank you for doing the writing check.</strong>
+            <span>Your result and activities are yours to keep. Here are two free things you might like:</span>
+            <div class="wc-no-links">
+              <a class="wc-btn-sec" href="assets/lumina-10-minute-writing-check.pdf" download>Download the printable version (PDF)</a>
+              <a class="wc-btn-sec" href="/book-questions/">Get the free book-questions guide</a>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="back-link" id="wc-result-back">Back to my answers</button>
+        <button type="button" class="back-link" id="wc-restart">Start again</button>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- Below the fold: hidden once the check is under way, so parents can concentrate -->
+<div class="wc-below" id="wc-below">
+  <article class="letter">
+    <p class="attention">Attention: parents whose child talks in paragraphs but writes in short, flat sentences.</p>
+    <p>You ask what they did today and they tell you everything: who said what, how it felt, the funny bit at the end. Then you look at their writing and it says, “I went to the park. It was fun.”</p>
+    <p>You are not imagining the gap. Talking and writing are different jobs. When children talk, the ideas come out as they think of them. When they write, they also have to hold the sentence in their head, choose the words, spell them and punctuate them. For many children the ideas are there, but they do not yet make it onto the page.</p>
+    <p>English can be harder to help with at home than maths, because a paragraph does not show you the next step as clearly as a sum does.</p>
+    <p>This 10-minute writing check gives you a simple way to look. Your child describes one picture. You read what they wrote with eight short questions, and you see which two things would make the biggest difference. It is not a test, and there is no pass or fail. It is a calm look at their writing, together.</p>
+    <p class="dream">Conor</p>
+  </article>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <h2>Three steps. <em>No catch.</em></h2>
+      <div class="steps3">
+        <div class="s3"><b>1</b><h3>Write for 10 minutes</h3><p>Your child describes one picture on paper. Younger years get sentence starters.</p></div>
+        <div class="s3"><b>2</b><h3>Answer eight questions</h3><p>One at a time on your phone: “yes”, “a bit” or “not yet”. No marking, no red pen.</p></div>
+        <div class="s3"><b>3</b><h3>See your result</h3><p>Two areas to work on, a five-minute activity for each, and an example sentence to show what an upgrade looks like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-sec">
+    <div class="wrap">
+      <h2>Before you <em>start.</em></h2>
+      <div class="faq">
+        <details><summary>Is it really free?</summary><p>Yes. There is nothing to pay and no card details are asked for.</p></details>
+        <details><summary>Will I have to upload my child’s writing?</summary><p>No. The writing stays on paper at home. You do not need to give an email to see the result. Nothing leaves your browser unless you choose to use the optional “Leave your details” form at the end.</p></details>
+        <details><summary>Is it a test?</summary><p>No. It is a friendly look at one piece of writing, to help you see what to try next. Children have good days and tired days, so treat it as a snapshot.</p></details>
+        <details><summary>Which years is it for?</summary><p>Years 2 to 6. Every year uses the same picture. The sentence starters and what to look for change to suit the year.</p></details>
+        <details><summary>Do I need to give my email?</summary><p>No. The writing check and your result are free, with no sign-up. Only if you would like me to get in touch about tuition can you choose to leave your details at the end, and any email I send has an unsubscribe link.</p></details>
+        <details><summary>What do you do with my details?</summary><p>If you leave your details, I use your first name and email to reply about tuition. I do not sell or share them, and I do not ask for your child’s name. Full details are in the <a href="https://luminastudio.uk/privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Lumina Studios · Specialist English tuition · Years 2–6 · Online 1:1 · UK-wide</span>
+    <span><a href="https://luminastudio.uk/privacy.html">Privacy notice</a> · <a href="https://luminastudio.uk/terms.html">Terms</a> · <a href="mailto:hello@luminastudio.uk">hello@luminastudio.uk</a></span>
+  </div>
+</footer>
+
+<script src="assets/writing-check.js"></script>
+</body>
+</html>
