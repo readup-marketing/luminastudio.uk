@@ -82,6 +82,9 @@ nav{
   transition:background .2s,transform .2s;
 }
 .nav-cta:hover{background:var(--white);color:var(--navy);transform:translateY(-1px)}
+.nav-end{display:flex;align-items:center;gap:18px}
+.nav-blog{color:rgba(255,255,255,.78);text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.nav-blog:hover{color:var(--teal)}
  
 /* ── HERO ── */
 .hero{
@@ -474,7 +477,8 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
 /* ── RESPONSIVE ── */
 @media(max-width:860px){
-  nav{padding:16px 24px}
+  nav{padding:16px 24px;flex-wrap:wrap;row-gap:8px}
+  .nav-end{width:100%;justify-content:flex-end}
   .hero{padding:100px 24px 60px}
   .facts{grid-template-columns:1fr 1fr}
   .fact{border-bottom:1px solid rgba(42,171,184,.1)}
@@ -496,6 +500,8 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   footer{padding:28px 24px 100px;flex-direction:column;text-align:center}
   .eleven{padding:80px 24px}
   .eleven-inner{grid-template-columns:1fr;gap:40px}
+  .nav-end{gap:10px}
+  .nav-blog{font-size:.64rem;letter-spacing:.06em}
   .nav-cta{padding:7px 14px;font-size:.66rem}
   .scroll-signal{display:none}
   .sticky-book{
@@ -521,7 +527,10 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <!-- Free taster booking: https://calendly.com/luminastudiouk/lumina-free-taster. Earliest times are about two weeks out, because the pack is posted first. -->
 <nav>
   <div class="nav-logo">Lumina<span>.</span></div>
-  <a class="nav-cta" href="https://calendly.com/luminastudiouk/lumina-free-taster" target="_blank" rel="noopener">Book free reading assessment</a>
+  <div class="nav-end">
+    <a class="nav-blog" href="/blog/">Blog</a>
+    <a class="nav-cta" href="https://calendly.com/luminastudiouk/lumina-free-taster" target="_blank" rel="noopener">Book free reading assessment</a>
+  </div>
 </nav>
  
 <main id="main-content">
@@ -841,7 +850,7 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
   <div class="footer-logo">Lumina<span>.</span></div>
   <div class="footer-text">Specialist English tuition &nbsp;·&nbsp; Years 2–6 &nbsp;·&nbsp; Online 1:1 &nbsp;·&nbsp; UK-wide</div>
   <div class="footer-contact">Questions? Email <a href="mailto:hello@luminastudio.uk">hello@luminastudio.uk</a></div>
-  <div class="footer-text" style="color:rgba(255,255,255,.55);">© 2026 Lumina Studios &nbsp;·&nbsp; <a class="footer-link" href="/privacy.html">Privacy notice</a> &nbsp;·&nbsp; <a class="footer-link" href="/terms.html">Terms</a></div>
+  <div class="footer-text" style="color:rgba(255,255,255,.55);">© 2026 Lumina Studios &nbsp;·&nbsp; <a class="footer-link" href="/blog/">Blog</a> &nbsp;·&nbsp; <a class="footer-link" href="/privacy.html">Privacy notice</a> &nbsp;·&nbsp; <a class="footer-link" href="/terms.html">Terms</a></div>
 </footer>
 
 <!-- Sticky booking bar (mobile only) -->
