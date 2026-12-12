@@ -21,143 +21,132 @@
   /* ------------------------------------------------------------------ */
   /* CONTENT                                                             */
   /* ------------------------------------------------------------------ */
-  /* pick(): choose the value for a year group. Keys: an exact year, then '5-6', '4-6', '2-3'. */
-  function pick(obj, year) {
-    if (typeof obj === 'string') { return obj; }
-    if (obj[year] !== undefined) { return obj[year]; }
-    if (year >= 5 && obj['5-6'] !== undefined) { return obj['5-6']; }
-    if (year >= 4 && obj['4-6'] !== undefined) { return obj['4-6']; }
-    if (year <= 3 && obj['2-3'] !== undefined) { return obj['2-3']; }
-    return '';
-  }
-
-  /* The eight questions. Questions 7 and 8 differ for Years 2-3 and Years 4-6, as in the printable checklist. */
-  var Q_SHARED = [
-    { key: 'senses', title: 'Senses beyond sight',
-      text: 'Does the writing use more than what they could see, such as sounds, smells, touch or feelings?',
-      look: { 2: 'One other sense, even a simple one (“I can hear birds”), counts as a yes.',
-              3: 'One or two other senses, with a little detail.',
-              '4-6': 'Two or more senses, woven into the description.' } },
-    { key: 'words', title: 'Precise words',
-      text: 'Are there words that paint a clearer picture than the plain ones, such as “crept” instead of “went”, or “enormous” instead of “big”?',
-      look: { 2: 'One or two more exact words, including lively describing words.',
-              3: 'A few well-chosen verbs or adjectives.',
-              '4-6': 'Precise, well-chosen words in several places, including verbs that show how something moves.' } },
-    { key: 'openers', title: 'Varied sentence openers',
-      text: 'Do the sentences start in different ways, rather than nearly all starting with “I”, “The” or “There”?',
-      look: { 2: 'Two or more different openings counts as a yes.',
-              3: 'Several different openings, including some that start with a describing phrase.',
-              '4-6': 'Openings vary on purpose, for example starting with where, when or how.' } },
-    { key: 'joins', title: 'Joining words',
-      text: { '2-3': 'Does the writing join ideas with words beyond “and” and “then”, such as “but”, “so”, “because” or “when”?',
-              '4-6': 'Does the writing join ideas with words beyond “and” and “then”, such as “but”, “so”, “because”, “when”, “while” or “although”?' },
-      look: { 2: '“But”, “so”, “because” or “when” at least once counts as a yes.',
-              3: 'A range of joining words, used correctly.',
-              '4-6': 'Joining words, including “while”, “although” or “until”, used to link ideas smoothly.' } },
-    { key: 'compare', title: 'Comparisons',
-      text: 'Is there a simile or comparison, such as “like a…” or “as … as …”?',
-      look: { 2: 'One comparison, even “like a big green blanket”, counts as a yes.',
-              3: 'One or two comparisons that fit the scene.',
-              '4-6': 'Comparisons that feel fresh and add to the mood.' } },
-    { key: 'reader', title: 'Drawing the reader in',
-      text: 'Does it pull you into the moment, rather than listing things one after another?',
-      look: { 2: 'More than a list: a feeling, a small action or a question to the reader counts.',
-              3: 'A sense of being there, with details that build a mood.',
-              '4-6': 'A clear mood or atmosphere, held across the piece, perhaps with a question, a pause or a hint of mystery.' } }
-  ];
-  var Q7 = {
-    '2-3': { key: 'caps', title: 'Capitals and full stops',
-      text: 'Are capital letters and full stops used so the sentences are easy to follow?',
-      look: { 2: 'Most sentences have a capital letter and a full stop.',
-              3: 'Capitals and full stops are mostly correct, and question or exclamation marks are used where they fit.' } },
-    '4-6': { key: 'shortlong', title: 'Short and long sentences',
-      text: 'Is there a mix of short and long sentences, perhaps with a short one used for effect?',
-      look: { '4-6': 'At least one short sentence that stands out, alongside longer ones.' } }
-  };
-  var Q8 = {
-    '2-3': { key: 'makesense', title: 'Sentences that make sense',
-      text: 'Does each sentence make sense on its own, with ideas that follow on from each other?',
-      look: { 2: 'Most sentences make sense when read aloud.',
-              3: 'Sentences make sense and follow on, perhaps grouped loosely around one part of the scene.' } },
-    '4-6': { key: 'punct', title: 'Punctuation that helps the reader',
-      text: 'Is the punctuation helping the reader, for example commas in lists, commas after an opening phrase, or speech marks if there is speech?',
-      look: { 4: 'Mostly accurate, and used to make the writing easier to read.',
-              '5-6': 'Mostly accurate, and used to make the writing easier to read. Years 5 and 6 may also use brackets, dashes or a colon.' } }
+  /* Eight questions for EACH year group (Years 2 to 6), matched to the national curriculum English
+     programmes of study for writing (DfE, 2013) and Appendix 2, and for Years 2 and 6 the KS1/KS2
+     writing teacher assessment frameworks. Each question carries its own focus-area activity and
+     before/after example. The curriculum references are listed in writing-check-copy.md.
+     Sent to Brevo as WC_FOCUS1 / WC_FOCUS2: the question title. */
+  var QUESTIONS = {
+    2: [
+      { title: 'Details about the scene', text: 'Does the writing describe what is in the picture with a few details, so it reads as more than a list or a single sentence?', look: 'A few simple sentences that each add something about the scene count as a yes, even if they are short.',
+        area: { label: 'Details about the scene', title: 'Add one detail', activity: 'Choose one sentence from their writing. Ask: “What else could you tell me about that?” Help them add one detail, such as a colour, a size or what it is doing, then read the new sentence aloud together.', before: 'There is a door.', after: 'There is an old wooden door in the wall.' } },
+      { title: 'Describing words', text: 'Are there describing words that help the reader picture things, such as “the old door”, “the blue butterfly” or “the golden light”?', look: 'One or two describing words or phrases count as a yes. Describing phrases such as “the old wooden door” are even better.',
+        area: { label: 'Describing words', title: 'Describe it', activity: 'Point to three things in the picture, such as the door, the butterfly and the lanterns. For each one, ask: “What is it like?” Then ask them to put the describing word in front of the thing, for example “the tall purple flowers”.', before: 'There is a butterfly by the door.', after: 'There is a bright blue butterfly by the old door.' } },
+      { title: 'Joining ideas', text: 'Are ideas joined with “and”, “but” or “or”, or with “because”, “when” or “if”? For example: “The door was open because someone had gone in.”', look: 'Joining with “and”, “but” or “or” counts. Using “because”, “when” or “if” at least once is a clear yes.',
+        area: { label: 'Joining ideas', title: 'Join the pair', activity: 'Take two short sentences from their writing. Say “because”, “but” and “when” aloud, one at a time. Ask them to pick one and use it to join the two sentences, then read the new sentence aloud.', before: 'The door was open. I could see a light.', after: 'The door was open, so I could see a light inside.' } },
+      { title: 'Past or present tense', text: 'Does the writing stay in the same tense, either the past (“I saw”, “the door was open”) or the present (“I can see”, “the door is open”)?', look: 'One slip is fine. If the writing keeps switching between past and present, choose “a bit” or “not yet”.',
+        area: { label: 'Past or present tense', title: 'Past or present?', activity: 'Read their writing aloud together. Each time you meet an action word, ask: “Is this happening now, or has it already happened?” If the tenses are mixed, choose one together and change the odd ones out.', before: 'I saw a snail and I can hear birds.', after: 'I saw a snail and I could hear birds.' } },
+      { title: 'Sentences that make sense', text: 'Does each sentence make sense when you read it aloud, and do the ideas follow on from each other?', look: 'A missing word or a muddled sentence now and then is “a bit”. If you often cannot tell what a sentence means, choose “not yet”.',
+        area: { label: 'Sentences that make sense', title: 'Say it, then write it', activity: 'Ask your child to say one sentence about the picture out loud first. Then ask them to write it down and read it back to check it says what they meant.', before: 'Door open light and garden.', after: 'The door was open and a light was shining in the garden.' } },
+      { title: 'Capitals and full stops', text: 'Do most sentences start with a capital letter and end with a full stop? If they asked a question, did they use a question mark?', look: 'Most sentences with a capital letter and a full stop is a yes. Some sentences marked correctly is “a bit”.',
+        area: { label: 'Capitals and full stops', title: 'Where does the sentence stop?', activity: 'Read one or two of their sentences aloud together. Ask: “Where does this sentence stop?” Let them add the full stop and the capital letter themselves.', before: 'the door was open it was glowing', after: 'The door was open. It was glowing.' } },
+      { title: 'Spelling you can read', text: 'Are most words spelt correctly, or spelt in a way that sounds right, such as “nite” for “night”?', look: 'Spellings that sound right, even if they are not correct, are fine at this age. If many words are hard to work out, choose “not yet”.',
+        area: { label: 'Spelling you can read', title: 'Sound it out', activity: 'Pick one word that is hard to read. Say it slowly together and count the sounds on your fingers. Then ask them to write the word again, one sound at a time.', before: 'The gardn was butiful.', after: 'The garden was beautiful.', labels: ['Before (sounds missing)', 'After'] } },
+      { title: 'Handwriting and spaces', text: 'Can you read the handwriting easily, with spaces between the words and letters of the right size?', look: 'Letters do not need to be joined yet. If your child told you the description and you wrote it down, skip this question and choose “a bit”.',
+        area: { label: 'Handwriting and spaces', title: 'Finger spaces', activity: 'Ask them to copy one of their sentences onto a fresh line. After each word, ask them to put a finger down to make a space. Praise neat letters, not speed.', before: 'Thedoorwasopenandthelightwasshining.', after: 'The door was open and the light was shining.', labels: ['Before (words run together)', 'After'] } },
+    ],
+    3: [
+      { title: 'Details that build a picture', text: 'Does the writing give details that help you picture the scene, such as colours, sizes or what things look like, rather than just naming what is there?', look: 'Several details spread through the writing count as a yes. A few details here and there is “a bit”.',
+        area: { label: 'Details that build a picture', title: 'Zoom in', activity: 'Choose one thing in the picture, such as the door or the birdbath. Ask: “If you zoomed in really close, what would you notice?” Jot down two or three of their ideas, then ask them to add one to their writing.', before: 'There is a door and some flowers.', after: 'There is a tall wooden door, and purple flowers grow beside the mossy steps.' } },
+      { title: 'Well-chosen words', text: 'Are there words that paint a clearer picture than the plain ones, such as “crept” instead of “went”, or “enormous” instead of “big”?', look: 'A few well-chosen verbs or adjectives count as a yes.',
+        area: { label: 'Well-chosen words', title: 'Word swap', activity: 'Find one plain word in their writing, such as “went”, “nice” or “big”. Together, think of three better words. Ask which one paints the best picture, and let them swap it in.', before: 'I went to the door and saw a big snail.', after: 'I crept towards the door and spotted an enormous snail.' } },
+      { title: 'Joining words for time and cause', text: 'Did they use words like “when”, “before”, “after” or “because” to join ideas? For example: “When I looked closer, I saw a snail.”', look: 'One or two of these joining words, used correctly, count as a yes. Joining only with “and” or “then” is “a bit”.',
+        area: { label: 'Joining words for time and cause', title: 'When? Why?', activity: 'Take one sentence from their writing. Ask “When?” or “Why?” about it, and help them add the answer with “when”, “before”, “after” or “because”.', before: 'I looked at the door. I saw a light.', after: 'When I looked at the door, I saw a light, because it was open a little.' } },
+      { title: 'Different sentence openers', text: 'Do the sentences start in different ways, rather than nearly all starting with “I”, “The” or “There”?', look: 'Several different openings, including some that start with a describing word or phrase, count as a yes.',
+        area: { label: 'Different sentence openers', title: 'Don’t start with “I”', activity: 'Choose three sentences that start the same way. Ask them to rewrite each one so it begins with a different word, for example “Slowly,…”, “Behind the door,…” or “High above,…”.', before: 'I saw lanterns. I saw a snail. I saw butterflies.', after: 'Lanterns glowed on the wall. On a leaf, a snail left a silvery trail. Blue butterflies fluttered past.' } },
+      { title: 'Ideas grouped together', text: 'Are ideas about the same part of the scene kept together, rather than jumping from one thing to another and back again?', look: 'Paragraphs are not needed yet. If sentences about the same thing, such as the door or the flowers, sit together, that is a yes.',
+        area: { label: 'Ideas grouped together', title: 'Sort the sentences', activity: 'If their sentences jump about, write each one on a separate slip of paper, or number them together. Ask: “Which sentences are about the same thing?” Put those together, then read the new order aloud.', before: 'The door was open. There were roses. The door was old. There were ferns.', after: 'The door was open. The door was old. There were roses and ferns.', labels: ['Before (ideas jump about)', 'After (ideas grouped)'] } },
+      { title: 'Sentences marked correctly', text: 'Are capital letters and full stops used correctly for most sentences? Are question marks, exclamation marks or commas in a list used where they fit?', look: 'Mostly correct capitals and full stops, with other punctuation used where it fits, is a yes.',
+        area: { label: 'Sentences marked correctly', title: 'Read it aloud', activity: 'Ask your child to read their writing aloud to you. Wherever they stop or take a breath, check whether there is a full stop, question mark or comma. Add any that are missing together.', before: 'there were roses ivy ferns and foxgloves', after: 'There were roses, ivy, ferns and foxgloves.' } },
+      { title: 'Spelling', text: 'Are most everyday words spelt correctly? If longer words are misspelt, is it clear which word they meant?', look: 'A few mistakes with longer or unusual words are fine. If common words are often misspelt, choose “a bit” or “not yet”.',
+        area: { label: 'Spelling', title: 'Have a go', activity: 'Choose one misspelt word. Ask them to write two or three ways of spelling it, then circle the one that looks right. Check it together in a dictionary if you have one.', before: 'The buterfly landed on the flowr.', after: 'The butterfly landed on the flower.', labels: ['Have a go', 'Checked'] } },
+      { title: 'Joined handwriting', text: 'Is the handwriting easy to read, with letters starting to join up?', look: 'Some joins are enough for a yes in Year 3. If your child told you the description and you wrote it down, skip this question and choose “a bit”.',
+        area: { label: 'Joined handwriting', title: 'Join two letters', activity: 'Write the pairs “in”, “an” and “th”, joining the letters. Ask them to copy each pair three times, then find and circle any joins in their own writing.', before: 'Letters are neat but separate.', after: 'Letters are joined where the joins fit, and still easy to read.', labels: ['Before', 'After'] } },
+    ],
+    4: [
+      { title: 'Setting and mood', text: 'Does the description build a picture of the place and how it feels, rather than listing what is there?', look: 'Details that work together to create a feeling, such as mystery or calm, count as a yes.',
+        area: { label: 'Setting and mood', title: 'What does it feel like?', activity: 'Ask: “How would you feel standing there?” Then ask them to show that feeling without naming it, using a sound, a movement or a question. For example, instead of “I was scared”, they might write “My heart thumped.”', before: 'There is a garden. There is a door. There are flowers.', after: 'I held my breath. The old door stood ajar, and a golden glow spilled across the mossy steps.' } },
+      { title: 'Longer describing phrases', text: 'Are there longer describing phrases that build up detail, such as “the old wooden door in the ivy-covered wall”?', look: 'One or two phrases that add more than one detail to a thing count as a yes.',
+        area: { label: 'Longer describing phrases', title: 'Build the phrase', activity: 'Start with one thing, such as “the door”. Ask them to add a describing word (“the old door”), then another (“the old wooden door”), then where it is (“the old wooden door in the ivy-covered wall”).', before: 'The door was open.', after: 'The old wooden door in the ivy-covered wall was open.' } },
+      { title: 'Openers that say where, when or how', text: 'Does at least one sentence start with where, when or how something happens, such as “Behind the ivy, …”, “At dusk, …” or “Slowly, …”?', look: 'One sentence that starts this way is a yes. If nearly every sentence starts with “I”, “The” or “There”, choose “not yet”.',
+        area: { label: 'Openers that say where, when or how', title: 'Where, when, how?', activity: 'Ask them to start one sentence with where something is (“Behind the door,…”), one with when (“At dusk,…”) and one with how (“Slowly,…”).', before: 'I saw a door. I saw lanterns. I saw roses.', after: 'Behind the ivy, a wooden door stood open. At dusk, the lanterns glowed. Slowly, the roses began to drift in the breeze.' } },
+      { title: 'Commas after an opening phrase', text: 'When a sentence starts with an opening phrase, is there a comma after it? For example: “Behind the door, a light glowed.”', look: 'If no sentence starts with an opening phrase, choose “not yet”. If some opening phrases have the comma and some do not, choose “a bit”.',
+        area: { label: 'Commas after an opening phrase', title: 'Pause and comma', activity: 'Find a sentence that starts with an opening phrase, or use “Behind the door a light glowed”. Read it aloud and pause after the opening phrase. Ask: “Where could a comma go to show that pause?”', before: 'Behind the door a golden light glowed.', after: 'Behind the door, a golden light glowed.' } },
+      { title: 'Linking sentences clearly', text: 'Do the sentences link together clearly, using words like “it”, “they” or “this”, or a different word for the same thing, rather than repeating the same word again and again?', look: 'For example, “the door… it…” or “the lanterns… the lights…”. Some linking like this is a yes.',
+        area: { label: 'Linking sentences clearly', title: 'Don’t say it twice', activity: 'Find a word that is repeated in nearby sentences, such as “the door”. Ask them to swap one of them for “it”, or for another name such as “the old entrance”. Read it aloud to check it is still clear.', before: 'The door was old. The door was open. The door had light behind the door.', after: 'The door was old. It was open, and light shone behind it.' } },
+      { title: 'Organised into sections', text: 'Are related ideas organised together, perhaps in paragraphs or clear sections, so the reader can follow the description?', look: 'A new paragraph, or a clear change of focus from one part of the scene to another, counts.',
+        area: { label: 'Organised into sections', title: 'Where would a new paragraph start?', activity: 'Read their writing together and ask: “Where does the writing move to a different part of the scene?” Mark that place with a pencil line, and talk about starting a new paragraph there.', before: 'One long block about the door, the flowers, the lanterns and the birdbath.', after: 'Paragraph 1: the door and its light. Paragraph 2: the flowers and plants. Paragraph 3: the lanterns and the birdbath.', labels: ['Before', 'After'] } },
+      { title: 'Punctuation', text: 'Is the punctuation mostly accurate, including capital letters, full stops, question marks and commas in lists?', look: 'Mostly accurate, and helping the reader, is a yes. Frequent missing full stops or commas is “a bit” or “not yet”.',
+        area: { label: 'Punctuation', title: 'Punctuation check', activity: 'Ask your child to read their writing aloud. Wherever they pause or stop, check there is a comma or full stop, and add any that are missing together.', before: 'There were roses ivy ferns and foxgloves growing around the door', after: 'Roses, ivy, ferns and foxgloves grew around the door.' } },
+      { title: 'Spelling and joined handwriting', text: 'Are most words spelt correctly, including longer words, and is the handwriting joined and easy to read?', look: 'A few slips are fine. If you would struggle to read parts of it, or many longer words are misspelt, choose “a bit” or “not yet”. If your child dictated the description, judge the spelling only if you can, otherwise choose “a bit”.',
+        area: { label: 'Spelling and joined handwriting', title: 'Check and copy', activity: 'Choose one misspelt or hard-to-read word. Check the spelling together, then ask them to copy it three times in joined handwriting, keeping the letters the same size.', before: 'The buterfly flotered past the lanturns.', after: 'The butterfly fluttered past the lanterns.', labels: ['Before', 'After'] } },
+    ],
+    5: [
+      { title: 'Atmosphere', text: 'Does the description create an atmosphere, such as mystery or calm, and keep it going across the writing?', look: 'Word choices, sounds and small actions that build one mood through the piece count as a yes.',
+        area: { label: 'Atmosphere', title: 'Build the mood', activity: 'Choose a mood, such as mysterious or peaceful. Ask them to add two details that build it, such as a sound, the light or a small movement, without naming the mood.', before: 'The garden was nice and quiet.', after: 'Not a sound stirred in the garden, except the faint creak of the door as it swung in the breeze.' } },
+      { title: 'Relative clauses', text: 'Did they use a relative clause, for example “the door, which was covered in ivy, …” or “the lanterns that glowed above the wall”?', look: 'A clause starting with “which”, “that”, “who”, “where” or “whose” that adds detail about something is a yes.',
+        area: { label: 'Relative clauses', title: 'Add a “which” clause', activity: 'Choose one thing in their writing, such as the door. Ask: “What else can you tell me about it?” Help them add the detail with “which” or “that”, inside commas if it sits in the middle of the sentence.', before: 'The door was open. The door was covered in ivy.', after: 'The door, which was covered in ivy, was open.' } },
+      { title: 'Possibility and wonder', text: 'Are there words that suggest possibility or wonder, such as “might”, “could”, “perhaps”, “seemed” or “maybe”?', look: 'One or two of these words, used to hint at what might be beyond the door or how something seemed, count as a yes.',
+        area: { label: 'Possibility and wonder', title: 'What might be behind the door?', activity: 'Ask: “What might be behind the door?” Ask them to write two sentences using “might”, “could” or “perhaps”, for example “Perhaps someone was waiting inside.”', before: 'There is something behind the door.', after: 'Perhaps someone was waiting inside, and the golden light might be coming from a hidden room.' } },
+      { title: 'Extra information in the sentence', text: 'Is extra information added inside a sentence and marked off with commas, brackets or dashes? For example: “The birdbath, cracked and mossy, stood by the steps.”', look: 'One example with the extra information marked off on both sides is a yes. Extra information added without punctuation is “a bit”.',
+        area: { label: 'Extra information in the sentence', title: 'Add an aside', activity: 'Take a sentence such as “The birdbath stood by the steps.” Ask them to add an extra detail about the birdbath in the middle, and mark it off with a pair of commas, dashes or brackets.', before: 'The birdbath cracked and mossy stood by the steps.', after: 'The birdbath, cracked and mossy, stood by the steps.' } },
+      { title: 'Linking words and phrases', text: 'Are ideas linked with words and phrases such as “nearby”, “further along”, “above”, “after that” or “this”, rather than mostly “and then”?', look: 'A few linking words or phrases that move the reader around the scene count as a yes.',
+        area: { label: 'Linking words and phrases', title: 'Move the camera', activity: 'Imagine a camera moving around the scene. Ask them to link two sentences with a phrase that shows where the camera goes, such as “Nearby,…”, “Above the door,…” or “Further along the path,…”.', before: 'There was a door. There was a birdbath. There were lanterns.', after: 'The door stood ajar. Nearby, a mossy birdbath sat beside the steps. Above, two lanterns glowed.' } },
+      { title: 'Short and long sentences', text: 'Is there a mix of short and long sentences, perhaps with a short one used for effect?', look: 'At least one short sentence that stands out, alongside longer ones, is a yes.',
+        area: { label: 'Short and long sentences', title: 'Add a short one', activity: 'Ask them to find the most exciting or mysterious part of their description and write one very short sentence about it, of three words or fewer. Read the paragraph aloud together and notice how the short sentence makes you pause.', before: 'The door was open and there was a strange golden light coming from inside the garden and I wanted to know what was behind it.', after: 'The door was open, and a strange golden light spilled out from the garden beyond. What was behind it?' } },
+      { title: 'Punctuation for clarity', text: 'Is the punctuation mostly accurate, including commas that make the meaning clear?', look: 'Mostly accurate punctuation, with commas used where they help the reader, is a yes.',
+        area: { label: 'Punctuation for clarity', title: 'Does the comma change the meaning?', activity: 'Write “Slowly the door opened” and “As I stepped forward the light grew brighter”. Ask where a comma would help, then find one place in their own writing where a comma would make the meaning clearer.', before: 'As I stepped forward the light grew brighter.', after: 'As I stepped forward, the light grew brighter.' } },
+      { title: 'Spelling and fluent handwriting', text: 'Are most words spelt correctly, including longer or more unusual words, and is the handwriting joined and easy to read?', look: 'A few slips are fine. Several misspelt longer words, or handwriting that is hard to read, is “a bit” or “not yet”.',
+        area: { label: 'Spelling and fluent handwriting', title: 'Dictionary detective', activity: 'Choose one ambitious word they tried to spell. Ask them to check it in a dictionary, noticing the first three letters, then use the word again in a new sentence.', before: 'The light shimmerd like a mistery.', after: 'The light shimmered like a mystery.', labels: ['Before', 'After'] } },
+    ],
+    6: [
+      { title: 'Drawing the reader in', text: 'Does the writing draw the reader in and show awareness of the reader, for example with a question, a sense of mystery, or a description that makes the reader feel they are there?', look: 'A clear atmosphere, held across the piece and shaped for the reader, is a yes.',
+        area: { label: 'Drawing the reader in', title: 'Write for the reader', activity: 'Ask: “What do you want the reader to feel?” Then ask them to rewrite their opening two sentences to create that feeling, perhaps with a question or a hint of mystery.', before: 'This is a picture of a garden with a door.', after: 'Have you ever found a door that seemed to be waiting for you? This one stood ajar, and a thin gold glow slipped out.' } },
+      { title: 'Precise, well-chosen vocabulary', text: 'Is the vocabulary precise and suited to a written description, rather than everyday spoken phrases such as “nice”, “a lot” or “got”?', look: 'Precise, well-chosen words in several places, including verbs that show how something moves, count as a yes.',
+        area: { label: 'Precise, well-chosen vocabulary', title: 'Upgrade the vocabulary', activity: 'Find two everyday words or phrases in their writing, such as “nice”, “got” or “a lot”. Together, use a thesaurus or your own ideas to find more precise choices, and let them choose the best fit.', before: 'There were a lot of nice flowers and I got closer to the door.', after: 'Countless flowers bloomed around the entrance, and I edged closer to the door.' } },
+      { title: 'Sentences packed with detail', text: 'Are details built into sentences using relative clauses or longer describing phrases, such as “the lantern, which hung above the door, …”?', look: 'Sentences that carry several details smoothly, rather than lots of short “There is…” sentences, count as a yes.',
+        area: { label: 'Sentences packed with detail', title: 'Combine and expand', activity: 'Take two or three short sentences about the same thing. Ask them to combine them into one sentence, adding detail with a describing phrase or a “which” clause.', before: 'There was a lantern. It was above the door. It was glowing.', after: 'The lantern, which hung above the door, cast a warm golden glow over the mossy steps.' } },
+      { title: 'The passive voice', text: 'Is the passive used to change the focus of a sentence? For example: “The door was hidden by ivy” instead of “Ivy hid the door.”', look: 'One passive sentence used on purpose is a yes. If the writing only describes things in the usual “I saw” way, choose “not yet”.',
+        area: { label: 'The passive voice', title: 'Change the focus', activity: 'Write “Ivy covered the door.” Ask them to start with “The door” instead, to make “The door was covered in ivy.” Talk about how the focus moves to the door. Then try it with the lanterns.', before: 'Ivy covered the door.', after: 'The door was covered in ivy.' } },
+      { title: 'Cohesion across the piece', text: 'Are ideas linked smoothly across the writing, using pronouns, synonyms, or phrases such as “nearby”, “beyond” or “in the distance”?', look: 'Links that guide the reader from one part of the scene to another, without repetition, count as a yes.',
+        area: { label: 'Cohesion across the piece', title: 'Guide the reader', activity: 'Ask them to add a linking phrase that moves the reader’s eye, such as “Beyond the doorway,…”, “In the distance,…” or “All around,…”. Check that pronouns such as “it” clearly point back to something.', before: 'The door was open. The garden had flowers. The garden had a path.', after: 'The door was open. Beyond it, a winding path led through the garden, and all around, flowers spilled over the stones.' } },
+      { title: 'Consistent tense', text: 'Is the tense consistent and correct throughout, whether past or present?', look: 'One slip is “a bit”. If the tense changes back and forth, choose “not yet”.',
+        area: { label: 'Consistent tense', title: 'Tense patrol', activity: 'Choose past or present together. Ask them to underline every action word and check it matches. Change any that do not, and read the piece aloud to check it flows.', before: 'The door creaked open and I see a golden light.', after: 'The door creaked open and I saw a golden light.' } },
+      { title: 'Punctuation, including dashes, colons or semi-colons', text: 'Is the full range of punctuation accurate, including commas? Is there a dash, colon or semi-colon used well? For example: “The door was open; golden light spilled out.”', look: 'Accurate punctuation throughout is needed for a yes. A well-used dash, colon or semi-colon shows real control, but accurate commas and full stops matter most.',
+        area: { label: 'Punctuation, including dashes, colons or semi-colons', title: 'Two sentences, one link', activity: 'Take two short sentences that are closely linked, such as “The door was open” and “Golden light spilled out”. Show how a semi-colon or dash can join them, and ask them to try it with another pair.', before: 'The door was open. Golden light spilled out.', after: 'The door was open; golden light spilled out.' } },
+      { title: 'Organisation and presentation', text: 'Is the description organised so the reader can follow it, perhaps in paragraphs, and is it presented neatly in legible joined handwriting?', look: 'A clear order, such as moving from the door to the garden around it, and neat handwriting, count as a yes.',
+        area: { label: 'Organisation and presentation', title: 'Plan the route', activity: 'Before they write again, ask them to plan a route through the picture in three steps, such as “the door”, “the flowers”, “the lanterns and birdbath”. Each step can become a paragraph.', before: 'Ideas in the order they were noticed, in one block.', after: 'Paragraph 1: the door. Paragraph 2: the flowers and plants. Paragraph 3: the lanterns, butterfly and birdbath.', labels: ['Before', 'After'] } },
+    ],
   };
 
   function questionsFor(year) {
-    var band = year <= 3 ? '2-3' : '4-6';
-    var list = Q_SHARED.map(function (q) {
-      return { key: q.key, title: q.title, text: pick(q.text, year), look: pick(q.look, year) };
+    return (QUESTIONS[year] || QUESTIONS[4]).map(function (q) {
+      return { key: q.title, title: q.title, text: q.text, look: q.look, area: q.area };
     });
-    [Q7, Q8].forEach(function (q) {
-      var v = q[band];
-      list.push({ key: v.key, title: v.title, text: v.text, look: pick(v.look, year) });
-    });
-    return list;
   }
 
-  /* Focus areas: label (sent to Brevo as WC_FOCUS1 / WC_FOCUS2), five-minute activity, before and after sentence.
-     The example sentences are written for the secret garden picture. */
-  var AREAS = {
-    senses: { label: 'Senses beyond sight', title: 'Close your eyes and listen',
-      activity: 'Look at the picture together and ask: “If you were standing there, what would you hear? What would you smell? What would the air feel like?” Jot down their answers as a quick list. Then ask them to add one of those senses to their description.',
-      before: 'There is a door in the wall. It is open.',
-      after: 'The old door creaked in the wall, and the air smelled of damp leaves and roses.' },
-    words: { label: 'Precise words', title: 'Word swap',
-      activity: 'Find one plain word in their writing, such as “went”, “nice” or “big”. Together, think of three better words. Ask which one paints the best picture, and let them swap it in.',
-      before: 'I went to the door and saw a big snail.',
-      after: 'I crept towards the door and spotted an enormous snail.' },
-    openers: { label: 'Varied sentence openers', title: 'Don’t start with “I”',
-      activity: 'Choose three sentences that start the same way. Ask them to rewrite each one so it begins with a different word, for example “Slowly,…”, “Behind the door,…” or “High above,…”.',
-      before: 'I saw lanterns. I saw a snail. I saw butterflies.',
-      after: 'Lanterns glowed on the wall. On a leaf, a snail left a silvery trail. Blue butterflies fluttered past.' },
-    joins: { label: 'Joining words', title: 'Join the pair',
-      activity: 'Take two short sentences from their writing. Write “because”, “but”, “so” and “when” on scraps of paper. Ask them to pick one and use it to join the two sentences, then read the new sentence aloud.',
-      before: 'The door was open. It was dark inside.',
-      after: 'The door was open, but it was dark inside, so I could only see a golden glow.' },
-    compare: { label: 'Comparisons', title: 'Like a…?',
-      activity: 'Point to one thing in the picture, such as the light from the door or the ivy, and ask: “What is it like?” Take their first idea, however silly, and help them turn it into a sentence with “like” or “as … as”.',
-      before: 'The light from the door was yellow.',
-      after: 'Golden light spilled from the door like warm honey.' },
-    reader: { label: 'Drawing the reader in', title: 'Make me feel it',
-      activity: 'Ask: “How would you feel standing there?” Then ask them to show that feeling without naming it, using a sound, a movement or a question. For example, instead of “I was scared”, they might write “My heart thumped.”',
-      before: 'There is a garden. There is a door. There are flowers.',
-      after: 'I held my breath. The old door stood ajar, and a golden glow spilled across the mossy steps.' },
-    caps: { label: 'Capitals and full stops', title: 'Where does the sentence stop?',
-      activity: 'Read one or two of their sentences aloud together. Ask: “Where does this sentence stop?” Let them add the full stop and the capital letter themselves.',
-      before: 'the door was open it was glowing',
-      after: 'The door was open. It was glowing.' },
-    makesense: { label: 'Sentences that make sense', title: 'Say it, then write it',
-      activity: 'Ask your child to say one sentence about the picture out loud first. Then ask them to write it down, and read it back together to check it says what they meant.',
-      before: 'Door open light and garden.',
-      after: 'The door was open, and a light was shining in the garden.' },
-    shortlong: { label: 'Short and long sentences', title: 'Add a short one',
-      activity: 'Ask them to find the most exciting or mysterious part of their description and write one very short sentence about it, of three words or fewer. Read the paragraph aloud together and notice how the short sentence makes you pause.',
-      before: 'The door was open and there was a strange golden light coming from inside the garden and I wanted to know what was behind it.',
-      after: 'The door was open, and a strange golden light spilled out from the garden beyond. What was behind it?' },
-    punct: { label: 'Punctuation that helps the reader', title: 'Read it aloud',
-      activity: 'Ask your child to read their writing aloud to you. Wherever they naturally pause or take a breath, check whether there is a comma or a full stop. Add any that are missing together.',
-      before: 'There were roses ivy ferns and foxgloves growing around the door',
-      after: 'Roses, ivy, ferns and foxgloves grew around the door.' }
-  };
-
-  /* Stretch ideas, used when fewer than two answers are below “yes” (for example a perfect score). */
+  /* Stretch ideas for each year, used when fewer than two answers are below “yes” (for example a perfect score). */
   var STRETCH = {
-    reader: { label: 'Drawing the reader in (stretch)', title: 'Change the mood', tagKey: 'reader',
-      activity: 'Ask them to rewrite their opening two sentences so the scene feels mysterious, then again so it feels peaceful. Talk about which words changed the mood.',
-      labels: ['Mysterious', 'Peaceful'],
-      before: 'The door stood ajar, and a thin gold glow slipped out, as if the garden were keeping a secret.',
-      after: 'The door stood ajar, and soft golden light warmed the mossy steps.' },
-    shortlong: { label: 'Short and long sentences (stretch)', title: 'Three lengths', tagKey: 'shortlong',
-      activity: 'Ask them to write about one part of the picture three times: in a sentence of three words or fewer, in a medium sentence, and in a long sentence. Choose the one that works best, and say why.',
-      labels: ['Short', 'Long'],
-      before: 'The door was open.',
-      after: 'The old wooden door, half hidden by ivy, stood open, and warm golden light spilled across the mossy steps as though the garden were waiting.' },
-    openers: { label: 'Varied sentence openers (stretch)', title: 'Where, when, how?', tagKey: 'openers',
-      activity: 'Ask them to start one sentence with where something is (“Behind the door,…”), one with when (“At dusk,…”) and one with how (“Slowly,…”).',
-      before: 'I saw a door. I saw lanterns. I saw roses.',
-      after: 'Behind the ivy, a wooden door stood open. At dusk, the lanterns glowed. Slowly, the roses began to drift in the breeze.' }
+    2: [
+      { label: 'Describing words (stretch)', title: 'Describe three things', activity: 'Pick three things in the picture. Ask them to add a describing word to each, then use one in a new sentence.', before: 'There is a door.', after: 'There is a tall, old door.' },
+      { label: 'Senses beyond sight (stretch)', title: 'Close your eyes and listen', activity: 'Ask: “If you were standing there, what would you hear or smell?” Ask them to add one of those senses to their description.', before: 'There is a door in the wall.', after: 'There is a door in the wall, and I can hear birds.' },
+    ],
+    3: [
+      { label: 'Drawing the reader in (stretch)', title: 'Make me feel it', activity: 'Ask: “How would you feel standing there?” Then ask them to show that feeling without naming it, using a sound, a movement or a question.', before: 'There is a garden. There is a door.', after: 'I held my breath. The old door stood ajar, and a golden glow spilled across the steps.' },
+      { label: 'Comparisons (stretch)', title: 'Like a…?', activity: 'Point to the light from the door and ask: “What is it like?” Help them turn their idea into a sentence with “like” or “as … as”.', before: 'The light from the door was yellow.', after: 'Golden light spilled from the door like warm honey.' },
+    ],
+    4: [
+      { label: 'Drawing the reader in (stretch)', title: 'Change the mood', activity: 'Ask them to rewrite their opening two sentences so the scene feels mysterious, then again so it feels peaceful. Talk about which words changed the mood.', before: 'The door stood ajar, and a thin gold glow slipped out, as if the garden were keeping a secret.', after: 'The door stood ajar, and soft golden light warmed the mossy steps.', labels: ['Mysterious', 'Peaceful'] },
+      { label: 'Comparisons (stretch)', title: 'Fresh comparisons', activity: 'Ask them to compare the ivy, the light or the flowers to something unexpected, then choose the comparison that best fits the mood.', before: 'The ivy grew over the wall.', after: 'The ivy clung to the wall like a green curtain.' },
+    ],
+    5: [
+      { label: 'Short and long sentences (stretch)', title: 'Three lengths', activity: 'Ask them to write about one part of the picture three times: in a sentence of three words or fewer, in a medium sentence, and in a long sentence. Choose the one that works best, and say why.', before: 'The door was open.', after: 'The old wooden door, half hidden by ivy, stood open, and warm golden light spilled across the mossy steps as though the garden were waiting.', labels: ['Short', 'Long'] },
+      { label: 'Drawing the reader in (stretch)', title: 'Change the mood', activity: 'Ask them to rewrite their opening two sentences so the scene feels mysterious, then again so it feels peaceful. Talk about which words changed the mood.', before: 'The door stood ajar, and a thin gold glow slipped out, as if the garden were keeping a secret.', after: 'The door stood ajar, and soft golden light warmed the mossy steps.', labels: ['Mysterious', 'Peaceful'] },
+    ],
+    6: [
+      { label: 'Drawing the reader in (stretch)', title: 'Change the mood', activity: 'Ask them to rewrite their opening two sentences so the scene feels mysterious, then again so it feels peaceful. Talk about which words changed the mood.', before: 'The door stood ajar, and a thin gold glow slipped out, as if the garden were keeping a secret.', after: 'The door stood ajar, and soft golden light warmed the mossy steps.', labels: ['Mysterious', 'Peaceful'] },
+      { label: 'Punctuation for effect (stretch)', title: 'Colon for a reveal', activity: 'Ask them to write a sentence that builds up to something, then reveal it after a colon, for example “One thing caught my eye: a thin line of golden light.”', before: 'One thing caught my eye. It was a thin line of golden light.', after: 'One thing caught my eye: a thin line of golden light.' },
+    ],
   };
 
   var BANDS = {
@@ -190,11 +179,10 @@
     var focus = [];
     var used = {};
     rows.forEach(function (r) {
-      if (focus.length < 2 && r.score < 2) { focus.push({ area: AREAS[r.key], stretch: false }); used[r.key] = true; }
+      if (focus.length < 2 && r.score < 2) { focus.push({ area: qs[r.i].area, stretch: false }); used[r.i] = true; }
     });
-    var pool = year <= 3 ? ['reader', 'openers', 'shortlong'] : ['reader', 'shortlong', 'openers'];
-    pool.forEach(function (k) {
-      if (focus.length < 2 && !used[k]) { focus.push({ area: STRETCH[k], stretch: true }); used[k] = true; }
+    (STRETCH[year] || STRETCH[4]).forEach(function (st) {
+      if (focus.length < 2) { focus.push({ area: st, stretch: true }); }
     });
     return { total: total, band: bandFor(total), focus: focus };
   }
