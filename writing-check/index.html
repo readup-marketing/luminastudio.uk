@@ -27,7 +27,7 @@
      Only if the parent chooses "Yes, tell me more" and then fills in the OPTIONAL "Leave your details" form are
      first name, email, consent and the hidden result fields sent, and only to the Brevo form set in
      assets/writing-check.js (WC_CONFIG.formAction). That value is a TODO until Alan creates the Brevo form.
-     No analytics or advertising pixel in this draft. -->
+     Cookie-free Cloudflare Web Analytics only. No advertising pixel. -->
 </head>
 <body>
 
@@ -271,5 +271,6 @@
 </footer>
 
 <script src="assets/writing-check.js"></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "7205092acbe742338d7a0460a4cfaeac"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

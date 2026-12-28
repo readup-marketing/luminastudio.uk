@@ -372,6 +372,7 @@
     $('wc-form-thanks').hidden = true;
     form.hidden = false;
     form.reset();
+    if ($('SOURCE')) { $('SOURCE').value = writingCheckSource(); }
     clearError();
   }
 
@@ -400,6 +401,34 @@
     if (!wrap.hidden) { focusEl($('FIRSTNAME')); }
   });
 
+  /* Clean a UTM value: trim, collapse spaces, drop control characters, and cap length. */
+  function cleanUtm(value) {
+    if (value == null) { return ''; }
+    return String(value)
+      .replace(/[\u0000-\u001F\u007F]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 80);
+  }
+
+  /* SOURCE stays 'writing-check' unless the URL has utm_source or utm_campaign.
+     When either is present, keep the writing-check prefix so Brevo can tell this list apart:
+     writing-check | <utm_source or direct>/<utm_campaign or none> */
+  function writingCheckSource() {
+    var fallback = 'writing-check';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var source = cleanUtm(params.get('utm_source'));
+      var campaign = cleanUtm(params.get('utm_campaign'));
+      if (!source && !campaign) { return fallback; }
+      var tagged = (fallback + ' | ' + (source || 'direct') + '/' + (campaign || 'none')).trim();
+      if (tagged.length > 200) { tagged = tagged.slice(0, 200).trim(); }
+      return tagged || fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
   function fillHidden() {
     var r = state.result;
     $('YEAR_GROUP').value = 'Year ' + state.year;
@@ -407,7 +436,7 @@
     $('WC_BAND').value = BANDS[r.band].label;
     $('WC_FOCUS1').value = r.focus[0].area.label;
     $('WC_FOCUS2').value = r.focus[1].area.label;
-    $('SOURCE').value = 'writing-check';
+    $('SOURCE').value = writingCheckSource();
     $('TUITION_INTEREST').value = 'yes';
   }
 
@@ -521,5 +550,6 @@
 
   /* Initial state */
   elTime.textContent = fmt(TOTAL_MS);
+  if ($('SOURCE')) { $('SOURCE').value = writingCheckSource(); }
   showScreen('intro', 0, { noHistory: true, noScroll: true, noFocus: true });
 })();
